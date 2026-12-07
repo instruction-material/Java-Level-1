@@ -1,4 +1,4 @@
-class Main {
+public class Main {
     public static void main(String[] args) {
         // 1. Fizzbuzz
         for (int i = 1; i <= 50; i++) {
@@ -14,15 +14,15 @@ class Main {
         }
 
         // 2. Factors
-        int x = 100;
-        for (int i = 1; i <= x; i++) {
-            if (x % i == 0) {
+        int number = 12;
+        for (int i = 1; i <= number; i++) {
+            if (number % i == 0) {
                 System.out.println(i);
             }
         }
 
         // 3. Word reversed
-        String word = "racecar";
+        String word = "loop";
         String wordReversed = "";
         for (int i = word.length() - 1; i >= 0; i--) {
             wordReversed += word.charAt(i);
