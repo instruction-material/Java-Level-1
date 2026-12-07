@@ -1,7 +1,11 @@
 public class Main {
     public static void main(String[] args) {
-        // Print FizzBuzz for 1 through 50 (3: Fizz, 5: Buzz, 15: FizzBuzz). List every
-        // positive factor of a number up to 1000; for 12 expect 1, 2, 3, 4, 6, 12.
-        // Reverse a word such as loop to pool.
+        int number = 12;
+        String word = "loop";
+        System.out.println("Complete the three loops for " + number + " and " + word + ".");
+
+        // Print FizzBuzz for 1 through 50. Check divisibility by both 3 and 5 first.
+        // Print every positive factor of number in increasing order.
+        // Build and print word in reverse by reading its characters backward.
     }
 }

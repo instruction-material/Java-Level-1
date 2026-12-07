@@ -1,28 +1,30 @@
+import java.util.Random;
 import java.util.Scanner;
 
-class Main {
+public class Main {
     public static void main(String[] args) {
-        java.util.Random random = args.length == 0 ? new java.util.Random() : new java.util.Random(Long.parseLong(args[0]));
-        int n = random.nextInt(26) + 97;
-        char letter = (char)n;
+        Random random = new Random(12345);
+        char secret = (char) ('a' + random.nextInt(26));
+        Scanner input = new Scanner(System.in);
+        int attempts = 0;
 
-        Scanner in = new Scanner(System.in);
-        int numGuesses = 0;
-
-        while (in.hasNextLine()) {
-            System.out.print("Guess a random letter (lowercase)! ");
-            String line = in.nextLine();
-            if (line.isBlank()) continue;
-            char guess = line.charAt(0);
-            numGuesses++;
-
-            if (guess == letter) {
-                System.out.println("You got it! It took you " + numGuesses +
-                                   " guesses to guess correctly.");
-                break;
-            } else {
-                System.out.println("That\'s not it!");
+        while (input.hasNextLine()) {
+            String line = input.nextLine().trim();
+            if (line.length() != 1) {
+                continue;
             }
+            char guess = line.charAt(0);
+            if (guess < 'a' || guess > 'z') {
+                continue;
+            }
+
+            attempts++;
+            if (guess == secret) {
+                System.out.println("Correct. Attempts used: " + attempts);
+                return;
+            }
+            System.out.println("Try again.");
         }
+        System.out.println("No match. Attempts used: " + attempts);
     }
 }
